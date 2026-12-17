@@ -107,6 +107,8 @@
   .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
 
   .topbar{display:none}
+  .otro{display:block;margin-top:14px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;color:var(--ink);font-size:.86rem;font-weight:600;text-decoration:none}
+  .otro:hover{border-color:var(--accent);background:var(--accent-soft)}
   .foot{color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:18px;margin-top:10px}
   .pill-row{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
   .pill{font-family:var(--m);font-size:.74rem;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--panel)}
@@ -165,6 +167,7 @@
       <a href="#chuleta"><span class="n">13</span>Chuleta de comandos</a>
       <a href="#certs"><span class="n">14</span>Ruta de certificaciones</a>
     </nav>
+    <a class="otro" href="https://jorgeasen.github.io/docker-course/">🐳 Curso de Docker →</a>
   </aside>
 
   <main>
@@ -449,6 +452,7 @@ glab ci lint         # valida .gitlab-ci.yml</code></pre>
         <div class="cgroup"><h4>🐳 Docker (si empaquetas imágenes)</h4>
           <pre class="cmd"><code>docker build -t app:$TAG .</code></pre>
           <pre class="cmd"><code>trivy image app:$TAG        # CVE de la imagen</code></pre>
+          <p><a href="https://jorgeasen.github.io/docker-course/">Aprende Docker desde cero en su propio curso</a></p>
         </div>
         <div class="cgroup"><h4>🏷️ Release por tag</h4>
           <pre class="cmd"><code>git tag 2.0.1.R01 &amp;&amp; git push origin 2.0.1.R01</code></pre>

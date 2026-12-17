@@ -2,6 +2,8 @@
 
 Curso de formación en CI/CD en una sola página web. Va de los fundamentos a la seguridad de la cadena de suministro, los quality gates y las plataformas, con un caso práctico, ejercicios, un cuestionario y la preparación de certificaciones.
 
+**Curso relacionado:** [Dominar Docker](https://jorgeasen.github.io/docker-course/)
+
 ## Contenido
 
 | Sección | Qué cubre |
