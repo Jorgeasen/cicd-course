@@ -228,11 +228,22 @@
         <div class="card"><h4>3 · SAST<small class="sig">SAST: Static Application Security Testing: análisis de seguridad del código sin ejecutarlo</small></h4><p>Análisis estático de seguridad: busca patrones inseguros en el código. <span class="tag">CodeQL · Semgrep</span></p></div>
         <div class="card"><h4>4 · SCA<small class="sig">SCA: Software Composition Analysis: análisis de las librerías de terceros</small></h4><p>Dependencias vulnerables (CVE<span class="sig-in">, Common Vulnerabilities and Exposures: catálogo público de vulnerabilidades</span>) en tus paquetes y los transitivos. <span class="tag">Trivy · OSV</span></p></div>
         <div class="card"><h4>5 · Secretos</h4><p>Contraseñas, tokens y claves filtrados en el código o el historial. <span class="tag">Gitleaks</span></p></div>
-        <div class="card"><h4>6 · SBOM</h4><p>Lista de materiales: inventario de todo lo de terceros, con versión y licencia. <span class="tag">Syft · CycloneDX</span></p></div>
+        <div class="card"><h4>6 · SBOM<small class="sig">SBOM: Software Bill of Materials: lista de materiales del software</small></h4><p>Lista de materiales: inventario de todo lo de terceros, con versión y licencia. <span class="tag">Syft · CycloneDX</span></p></div>
         <div class="card"><h4>7 · Quality gate</h4><p>Decide si la PR pasa. Bloquea solo lo <em>nuevo</em>. <span class="tag">script propio</span></p></div>
         <div class="card"><h4>8 · Release</h4><p>Coherencia de versión y empaquetado del artefacto final. <span class="tag">tag → ZIP/imagen</span></p></div>
       </div>
       <div class="note"><b>Diferencia clave:</b> <b>SAST</b> mira <em>tu</em> código; <b>SCA</b> mira el código de <em>otros</em> (tus dependencias). Los dos son necesarios: la mayoría de las brechas reales entran por una dependencia con una CVE conocida, no por tu propio código.</div>
+      <h3>SBOM y SCA: la lista y la revisión</h3>
+      <p>Las dos miran las librerías de terceros, pero una es un <b>documento</b> y la otra un <b>análisis</b>.</p>
+      <div class="tblwrap"><table>
+        <tr><th></th><th>SBOM</th><th>SCA</th></tr>
+        <tr><td><b>Qué es</b></td><td>Un documento: el inventario de lo que lleva tu programa</td><td>Un análisis: comprueba si alguna de esas piezas tiene problemas</td></tr>
+        <tr><td><b>Qué responde</b></td><td>«¿Qué lleva mi programa?»</td><td>«¿Hay algo peligroso en lo que lleva?»</td></tr>
+        <tr><td><b>Resultado</b></td><td>Un archivo con cada librería, su versión y su licencia</td><td>Una lista de vulnerabilidades (CVE) y su gravedad</td></tr>
+        <tr><td><b>Cuándo</b></td><td>Al publicar una versión, y se guarda</td><td>En cada PR, y se repite</td></tr>
+      </table></div>
+      <p>Piensa en un plato envasado: el <b>SBOM</b> es la etiqueta de ingredientes, que dice qué lleva pero no si algo está en mal estado; el <b>SCA</b> es el inspector que compara esos ingredientes con las alertas sanitarias.</p>
+      <div class="note real"><b>Por qué guardar el SBOM:</b> los escáneres de SCA suelen construir esa lista por dentro para compararla con las bases de vulnerabilidades. La ventaja del SBOM es que queda archivado con cada versión: si dentro de seis meses aparece una CVE en una librería, miras los SBOM de lo que ya entregaste y sabes al momento qué versiones la llevan, sin volver a compilar nada. Por eso lo exigen en software sanitario.</div>
     </section>
 
     <section id="seguridad">
