@@ -376,17 +376,37 @@ git diff -U0 "$(git merge-base origin/$BASE HEAD)" HEAD
       <h2><span class="num">12</span>Glosario</h2>
       <div class="tblwrap"><table>
         <tr><th>Término</th><th>Qué es</th></tr>
-        <tr><td><b>Runner</b></td><td>Máquina que ejecuta los jobs. «Hosted» (la del proveedor) o «self-hosted» (tuya).</td></tr>
+        <tr><td><b>API</b></td><td>Application Programming Interface: puerta para que un programa hable con otro.</td></tr>
         <tr><td><b>Artefacto</b></td><td>Fichero que produce un job y se guarda/pasa a otro (binarios, informes, SBOM).</td></tr>
-        <tr><td><b>SARIF</b></td><td>Formato estándar de resultados de análisis estático; lo entienden GitHub/GitLab para pintar hallazgos.</td></tr>
-        <tr><td><b>SAST / DAST</b></td><td>Análisis estático (código sin ejecutar) / dinámico (app corriendo).</td></tr>
-        <tr><td><b>SCA</b></td><td>Software Composition Analysis: dependencias de terceros vs CVE.</td></tr>
-        <tr><td><b>SBOM</b></td><td>Software Bill of Materials: inventario de componentes (CycloneDX, SPDX).</td></tr>
-        <tr><td><b>CVE / GHSA <span class="sig-in">(GitHub Security Advisory: aviso de seguridad de GitHub)</span></b></td><td>Identificadores de vulnerabilidades públicas conocidas.</td></tr>
-        <tr><td><b>Quality gate</b></td><td>Conjunto de umbrales que deciden si un cambio pasa.</td></tr>
-        <tr><td><b>Shift left</b></td><td>Mover la verificación (sobre todo seguridad) lo antes posible.</td></tr>
-        <tr><td><b>SLSA</b></td><td>Marco de niveles de integridad de la construcción (supply chain).</td></tr>
+        <tr><td><b>AWS / GCP</b></td><td>Amazon Web Services / Google Cloud Platform: las nubes de Amazon y Google.</td></tr>
+        <tr><td><b>CA</b></td><td>Code Analysis: reglas de análisis de código de Microsoft para .NET.</td></tr>
+        <tr><td><b>CDP</b></td><td>Certified DevSecOps Professional.</td></tr>
+        <tr><td><b>CI / CD</b></td><td>Continuous Integration / Continuous Delivery o Deployment. Integración continua / entrega o despliegue continuos.</td></tr>
+        <tr><td><b>CKA / CKAD / CKS</b></td><td>Certified Kubernetes Administrator / Application Developer / Security Specialist.</td></tr>
+        <tr><td><b>CLI</b></td><td>Command Line Interface: herramienta que se usa desde la terminal (gh, glab).</td></tr>
+        <tr><td><b>CNCF</b></td><td>Cloud Native Computing Foundation: fundación que gestiona Kubernetes y sus certificaciones.</td></tr>
+        <tr><td><b>CVE / GHSA</b></td><td>Common Vulnerabilities and Exposures / GitHub Security Advisory. Identificadores de vulnerabilidades públicas conocidas.</td></tr>
+        <tr><td><b>DevSecOps</b></td><td>Development, Security, Operations: desarrollo, seguridad y operaciones trabajando juntos.</td></tr>
+        <tr><td><b>FDA / MDR</b></td><td>Food and Drug Administration (agencia del medicamento de EE. UU.) / Medical Device Regulation (reglamento europeo de productos sanitarios).</td></tr>
+        <tr><td><b>GIAC / GCSA</b></td><td>Global Information Assurance Certification / GIAC Cloud Security Automation.</td></tr>
+        <tr><td><b>IA</b></td><td>Inteligencia artificial.</td></tr>
         <tr><td><b>Merge-base</b></td><td>El commit común desde el que divergió la PR; base del «diff-aware».</td></tr>
+        <tr><td><b>NUC</b></td><td>Next Unit of Computing: miniordenador de Intel.</td></tr>
+        <tr><td><b>OSV</b></td><td>Open Source Vulnerabilities: base de datos abierta de vulnerabilidades y su escáner.</td></tr>
+        <tr><td><b>PAT</b></td><td>Personal Access Token: token personal que sustituye a la contraseña en scripts.</td></tr>
+        <tr><td><b>PR / MR</b></td><td>Pull Request / Merge Request: petición para fusionar cambios en la rama principal. MR es el nombre en GitLab.</td></tr>
+        <tr><td><b>Quality gate</b></td><td>Conjunto de umbrales que deciden si un cambio pasa.</td></tr>
+        <tr><td><b>Runner</b></td><td>Máquina que ejecuta los jobs. «Hosted» (la del proveedor) o «self-hosted» (tuya).</td></tr>
+        <tr><td><b>SARIF</b></td><td>Static Analysis Results Interchange Format. Formato estándar de resultados de análisis estático; lo entienden GitHub/GitLab para pintar hallazgos.</td></tr>
+        <tr><td><b>SAST / DAST</b></td><td>Static / Dynamic Application Security Testing. Análisis estático (código sin ejecutar) / dinámico (app corriendo).</td></tr>
+        <tr><td><b>SBOM</b></td><td>Software Bill of Materials: inventario de componentes (CycloneDX, SPDX).</td></tr>
+        <tr><td><b>SCA</b></td><td>Software Composition Analysis: dependencias de terceros vs CVE.</td></tr>
+        <tr><td><b>SHA</b></td><td>Secure Hash Algorithm. En Git, la huella única de un commit; pinear a un SHA fija una versión exacta.</td></tr>
+        <tr><td><b>Shift left</b></td><td>Mover la verificación (sobre todo seguridad) lo antes posible.</td></tr>
+        <tr><td><b>SLSA</b></td><td>Supply-chain Levels for Software Artifacts. Marco de niveles de integridad de la construcción (supply chain).</td></tr>
+        <tr><td><b>SPDX</b></td><td>Software Package Data Exchange: formato estándar de SBOM, alternativo a CycloneDX.</td></tr>
+        <tr><td><b>SRE</b></td><td>Site Reliability Engineering: ingeniería de fiabilidad de sistemas.</td></tr>
+        <tr><td><b>YAML</b></td><td>YAML Ain't Markup Language: formato de texto en el que se escriben los pipelines.</td></tr>
       </table></div>
       <div class="foot">Curso de estudio sobre CI/CD y DevSecOps. El progreso de ejercicios y el quiz se guardan solo en este navegador. La fuente de verdad de cualquier pipeline es siempre su repositorio.</div>
     </section>
