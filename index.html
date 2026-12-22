@@ -256,6 +256,20 @@
         <tr><td><b>Secret scanning</b></td><td>Credenciales en código/historial</td><td>En cada PR y en el historial</td></tr>
         <tr><td><b>DAST <span class="sig-in">(Dynamic Application Security Testing: pruebas de seguridad con la aplicación en marcha)</span></b></td><td>La app corriendo (ataca endpoints)</td><td>En entornos, no en PR</td></tr>
       </table></div>
+      <h3>SAST y DAST: leer la receta o probar el plato</h3>
+      <p>Los dos buscan fallos de seguridad en <em>tu</em> aplicación, pero uno lee el código y el otro la ataca desde fuera mientras funciona.</p>
+      <div class="tblwrap"><table>
+        <tr><th></th><th>SAST (estático)</th><th>DAST (dinámico)</th></tr>
+        <tr><td><b>Qué mira</b></td><td>El código fuente, sin ejecutarlo</td><td>La aplicación en marcha, sin ver el código</td></tr>
+        <tr><td><b>Cómo</b></td><td>Busca patrones peligrosos línea a línea</td><td>Envía peticiones maliciosas y observa cómo responde</td></tr>
+        <tr><td><b>Cuándo</b></td><td>En cada PR, en minutos</td><td>Con la aplicación desplegada en un entorno de pruebas</td></tr>
+        <tr><td><b>Qué encuentra mejor</b></td><td>Errores en tu código, con su archivo y su línea</td><td>Lo que solo se ve funcionando: configuración, cabeceras, permisos y sesiones</td></tr>
+        <tr><td><b>Su pega</b></td><td>Falsos positivos: avisa de cosas que en la práctica no se pueden explotar</td><td>Llega tarde y no te dice en qué línea está el fallo</td></tr>
+        <tr><td><b>Herramientas</b></td><td>CodeQL, Semgrep</td><td>ZAP, Burp Suite</td></tr>
+      </table></div>
+      <p>Con una <b>inyección SQL</b>: el SAST ve que el código monta la consulta pegando texto del usuario; el DAST escribe <code>' OR 1=1 --</code> en el formulario y comprueba si la aplicación devuelve datos que no debería.</p>
+      <div class="note real"><b>En la cocina:</b> el SAST lee la receta y avisa de que un paso deja el pollo poco hecho; el DAST prueba el plato ya servido. Se complementan: el primero es barato y temprano, el segundo confirma lo que de verdad llega al cliente.</div>
+
       <h3>Cadena de suministro</h3>
       <p>El ataque moderno no entra por tu código, entra por lo que tu código <em>confía</em>: una dependencia comprometida, una acción de CI maliciosa, un artefacto manipulado. Defensas que debes conocer:</p>
       <ul>
