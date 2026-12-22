@@ -409,7 +409,7 @@ git diff -U0 "$(git merge-base origin/$BASE HEAD)" HEAD
 
     <section id="quiz">
       <h2><span class="num">11</span>Autoevaluación</h2>
-      <p>Diez preguntas para comprobar que lo tienes. Responde y pulsa corregir.</p>
+      <p>Once preguntas para comprobar que lo tienes. Responde y pulsa corregir.</p>
       <div class="quiz" id="quiz"></div>
       <div class="row">
         <button class="btn" id="grade">Corregir</button>
@@ -652,7 +652,9 @@ sha256sum out/release/*.zip</code></pre>
     {q:'El principio de diseño que hace portable un pipeline es...',o:['Meter toda la lógica en el YAML','La lógica en scripts; el YAML solo los llama','Usar siempre runners self-hosted'],a:1,
      f:'Con la lógica en scripts/ci/*, cambiar de plataforma solo toca la capa fina de YAML.'},
     {q:'"Shift left" en seguridad significa...',o:['Auditar solo al final','Mover la verificación lo antes posible, al pipeline','Desplegar más rápido'],a:1,
-     f:'Detectar problemas pronto, en cada PR, en vez de en una auditoría final.'}
+     f:'Detectar problemas pronto, en cada PR, en vez de en una auditoría final.'},
+    {q:'En la cocina, el jefe del pase rechaza tu plato por una mancha en la pared que lleva años ahí. ¿Qué le pasa a ese quality gate?',o:['Funciona bien: es diff-aware','Juzga todo el repositorio en vez de solo lo que cambia la PR, y acabarán desactivándolo','Es un DAST: prueba el plato ya servido'],a:1,
+     f:'Un gate diff-aware solo bloquea lo que añade la PR. Si bloquea lo heredado, siempre está en rojo y nadie le hace caso.'}
   ];
   var quiz=document.getElementById('quiz');
   var picks=LS.get('cicd-quiz',{});
