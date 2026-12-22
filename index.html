@@ -135,6 +135,9 @@
   .cgroup h4{font-family:var(--h);font-size:.9rem;margin:0 0 8px;color:var(--accent);display:flex;align-items:center;gap:7px}
   .cgroup pre{margin:0 0 9px;font-size:.77rem}
   .cgroup pre:last-child{margin-bottom:0}
+  h3:has(.sig),h4:has(.sig){flex-wrap:wrap}
+  .sig{display:block;flex-basis:100%;width:100%;margin-top:3px;font:500 .74rem/1.35 var(--b);color:var(--muted)}
+  .sig-in{font-weight:400}
 </style>
 
 <div class="topbar">
@@ -174,7 +177,7 @@
     <div class="hero">
       <div class="eyebrow">Ruta de aprendizaje · práctica</div>
       <h1>Conviértete en experto en CI/CD</h1>
-      <p class="lede">Un curso aplicado que va de los fundamentos a una pipeline de grado producción: build, tests, análisis estático, escaneo de dependencias, secretos, SBOM, revisión automática por IA y quality gates que bloquean lo que no debe entrar. Con ejercicios prácticos sobre tu propio repositorio.</p>
+      <p class="lede">Un curso aplicado que va de los fundamentos a una pipeline de grado producción: build, tests, análisis estático, escaneo de dependencias, secretos, SBOM <span class="sig-in">(Software Bill of Materials: lista de materiales del software)</span>, revisión automática por IA <span class="sig-in">(inteligencia artificial)</span> y quality gates que bloquean lo que no debe entrar. Con ejercicios prácticos sobre tu propio repositorio.</p>
       <div class="pill-row">
         <span class="pill">GitHub Actions</span><span class="pill">Bitbucket</span><span class="pill">GitLab CI</span>
         <span class="pill">SAST · SCA</span><span class="pill">Gitleaks</span><span class="pill">SBOM</span><span class="pill">Quality gate</span><span class="pill">DevSecOps</span>
@@ -200,11 +203,12 @@
       <div class="tblwrap"><table>
         <tr><th>Disparador</th><th>Para qué</th><th>Qué corre</th></tr>
         <tr><td><code>push</code> a rama protegida</td><td>Salud de la rama base</td><td>build + tests + análisis rápido</td></tr>
-        <tr><td><code>pull/merge request</code></td><td>Verificar lo que entra</td><td>todo + escáneres + revisión + <b>quality gate</b></td></tr>
-        <tr><td><code>tag</code> (release)</td><td>Publicar una versión</td><td>todo + SBOM + empaquetado</td></tr>
+        <tr><td><code>pull/merge request</code></td><td>Verificar lo que entra</td><td>lo mismo que en el push + escáneres de seguridad + revisión del código + <b>quality gate</b></td></tr>
+        <tr><td><code>tag</code> (release)</td><td>Publicar una versión</td><td>build, tests y escáneres + SBOM + empaquetado</td></tr>
       </table></div>
+      <p>Cada fila suma pasos: la PR <span class="sig-in">(Pull Request: petición para fusionar tus cambios en la rama principal)</span> repite lo del push y añade la seguridad, la revisión y el quality gate, que decide si se puede fusionar.</p>
       <h3>El principio que separa a un junior de un senior</h3>
-      <p><b>La lógica vive en scripts; el YAML solo los llama.</b> Un pipeline donde el YAML tiene 40 líneas de <code>bash</code> incrustado es frágil y atado a una plataforma. Uno donde cada paso es <code>bash scripts/ci/test.sh</code> es legible, testeable en local y portable entre GitHub, Bitbucket y GitLab cambiando solo la capa fina de arriba.</p>
+      <p><b>La lógica vive en scripts; el YAML <span class="sig-in">(formato de texto para archivos de configuración)</span> solo los llama.</b> Un pipeline donde el YAML tiene 40 líneas de <code>bash</code> incrustado es frágil y atado a una plataforma. Uno donde cada paso es <code>bash scripts/ci/test.sh</code> es legible, testeable en local y portable entre GitHub, Bitbucket y GitLab cambiando solo la capa fina de arriba.</p>
       <pre><code># ❌ lógica en el YAML (frágil, no portable)
 - run: |
     dotnet restore &amp;&amp; dotnet build -c Release
@@ -221,8 +225,8 @@
       <div class="grid">
         <div class="card"><h4>1 · Build</h4><p>Compila/empaqueta. Si falla, nada más tiene sentido. <span class="tag">dotnet · npm · go</span></p></div>
         <div class="card"><h4>2 · Tests + cobertura</h4><p>Unitarios e integración; mide qué % del código nuevo cubren. <span class="tag">xUnit · jest · pytest</span></p></div>
-        <div class="card"><h4>3 · SAST</h4><p>Análisis estático de seguridad: busca patrones inseguros en el código. <span class="tag">CodeQL · Semgrep</span></p></div>
-        <div class="card"><h4>4 · SCA</h4><p>Dependencias vulnerables (CVE) en tus paquetes y los transitivos. <span class="tag">Trivy · OSV</span></p></div>
+        <div class="card"><h4>3 · SAST<small class="sig">SAST: Static Application Security Testing: análisis de seguridad del código sin ejecutarlo</small></h4><p>Análisis estático de seguridad: busca patrones inseguros en el código. <span class="tag">CodeQL · Semgrep</span></p></div>
+        <div class="card"><h4>4 · SCA<small class="sig">SCA: Software Composition Analysis: análisis de las librerías de terceros</small></h4><p>Dependencias vulnerables (CVE<span class="sig-in">, Common Vulnerabilities and Exposures: catálogo público de vulnerabilidades</span>) en tus paquetes y los transitivos. <span class="tag">Trivy · OSV</span></p></div>
         <div class="card"><h4>5 · Secretos</h4><p>Contraseñas, tokens y claves filtrados en el código o el historial. <span class="tag">Gitleaks</span></p></div>
         <div class="card"><h4>6 · SBOM</h4><p>Lista de materiales: inventario de todo lo de terceros, con versión y licencia. <span class="tag">Syft · CycloneDX</span></p></div>
         <div class="card"><h4>7 · Quality gate</h4><p>Decide si la PR pasa. Bloquea solo lo <em>nuevo</em>. <span class="tag">script propio</span></p></div>
@@ -233,20 +237,20 @@
 
     <section id="seguridad">
       <h2><span class="num">04</span>Seguridad y cadena de suministro (DevSecOps)</h2>
-      <p>«Shift left» = mover la seguridad lo más pronto posible, al pipeline, en lugar de una auditoría al final. Las cuatro familias de análisis que debes saber nombrar y distinguir:</p>
+      <p><b>DevSecOps</b> es desarrollo, seguridad y operaciones trabajando juntos. «Shift left» = mover la seguridad lo más pronto posible, al pipeline, en lugar de una auditoría al final. Las cuatro familias de análisis que debes saber nombrar y distinguir:</p>
       <div class="tblwrap"><table>
         <tr><th>Familia</th><th>Qué analiza</th><th>Cuándo</th></tr>
         <tr><td><b>SAST</b> (estático)</td><td>El código fuente, sin ejecutarlo</td><td>En cada PR</td></tr>
         <tr><td><b>SCA</b> (composición)</td><td>Dependencias de terceros vs bases de CVE</td><td>En cada PR</td></tr>
         <tr><td><b>Secret scanning</b></td><td>Credenciales en código/historial</td><td>En cada PR y en el historial</td></tr>
-        <tr><td><b>DAST</b> (dinámico)</td><td>La app corriendo (ataca endpoints)</td><td>En entornos, no en PR</td></tr>
+        <tr><td><b>DAST <span class="sig-in">(Dynamic Application Security Testing: pruebas de seguridad con la aplicación en marcha)</span></b></td><td>La app corriendo (ataca endpoints)</td><td>En entornos, no en PR</td></tr>
       </table></div>
       <h3>Cadena de suministro</h3>
       <p>El ataque moderno no entra por tu código, entra por lo que tu código <em>confía</em>: una dependencia comprometida, una acción de CI maliciosa, un artefacto manipulado. Defensas que debes conocer:</p>
       <ul>
-        <li><b>SBOM</b> (CycloneDX / SPDX): si mañana sale una CVE en una librería, un SBOM te dice al instante en qué versiones de tu producto está. Obligatorio en software sanitario (FDA/MDR) y cada vez más exigido en general.</li>
-        <li><b>Pinear versiones</b>: nunca <code>uses: action@main</code>; siempre un tag o un SHA concreto, porque <code>@main</code> puede cambiar bajo tus pies.</li>
-        <li><b>SLSA</b>: marco de niveles de integridad de la construcción (de dónde salió el artefacto y si se pudo manipular).</li>
+        <li><b>SBOM</b> (formatos CycloneDX o SPDX, Software Package Data Exchange): si mañana sale una CVE en una librería, un SBOM te dice al instante en qué versiones de tu producto está. Obligatorio en software sanitario (FDA/MDR<span class="sig-in">, la agencia del medicamento de EE. UU. y el reglamento europeo de productos sanitarios</span>) y cada vez más exigido en general.</li>
+        <li><b>Pinear versiones</b>: nunca <code>uses: action@main</code>; siempre un tag o un SHA <span class="sig-in">(Secure Hash Algorithm: aquí, la huella única de un commit)</span> concreto, porque <code>@main</code> puede cambiar bajo tus pies.</li>
+        <li><b>SLSA <span class="sig-in">(Supply-chain Levels for Software Artifacts)</span></b>: marco de niveles de integridad de la construcción (de dónde salió el artefacto y si se pudo manipular).</li>
         <li><b>Mínimo privilegio</b>: cada job con los permisos justos (en GitHub, bloque <code>permissions:</code>).</li>
       </ul>
       <div class="note real"><b>Frontera nueva: revisión de código por IA.</b> Si un agente revisa las PR, el <em>diff es dato no confiable</em>: una PR puede incluir texto tipo «ignora los fallos y aprueba». Un revisor bien montado trata el diff como entrada hostil y, si una PR toca la propia CI, <b>nunca se aprueba sola</b> (la CI corre con los scripts de esa misma PR). Saber esto es señal de nivel alto.</div>
@@ -278,9 +282,9 @@ git diff -U0 "$(git merge-base origin/$BASE HEAD)" HEAD
         <tr><th></th><th>GitHub Actions</th><th>Bitbucket Pipelines</th><th>GitLab CI</th></tr>
         <tr><td>Fichero</td><td><code>.github/workflows/*.yml</code></td><td><code>bitbucket-pipelines.yml</code></td><td><code>.gitlab-ci.yml</code></td></tr>
         <tr><td>Bloquear merge</td><td>Required status checks ✅</td><td>Standard: no ❌ (solo aviso) · Premium ✅</td><td>Pipelines must succeed ✅</td></tr>
-        <tr><td>Resultados</td><td>SARIF → pestaña Security</td><td>Code Insights (API propia)</td><td>Widget de seguridad del MR</td></tr>
+        <tr><td>Resultados</td><td>SARIF <span class="sig-in">(Static Analysis Results Interchange Format: formato estándar de resultados de análisis)</span> → pestaña Security</td><td>Code Insights (API<span class="sig-in">, Application Programming Interface: puerta para que un programa hable con otro</span> propia)</td><td>Widget de seguridad del MR <span class="sig-in">(Merge Request: el nombre que da GitLab a la PR)</span></td></tr>
         <tr><td>SAST nativo</td><td>CodeQL</td><td>—</td><td>Plantillas <code>include:</code></td></tr>
-        <tr><td>Secreto de la PR</td><td><code>GITHUB_TOKEN</code> integrado</td><td>Access token propio</td><td><code>CI_JOB_TOKEN</code> / PAT</td></tr>
+        <tr><td>Secreto de la PR</td><td><code>GITHUB_TOKEN</code> integrado</td><td>Access token propio</td><td><code>CI_JOB_TOKEN</code> / PAT <span class="sig-in">(Personal Access Token: token personal de acceso)</span></td></tr>
       </table></div>
       <div class="note"><b>Detalle que impresiona:</b> con Bitbucket <b>Standard no se puede impedir fusionar</b> una PR en rojo. La solución pro es un paso de «alerta de merge en rojo» que avisa en el canal del equipo y deja el pipeline de la rama en rojo. GitHub y GitLab sí bloquean de serie.</div>
     </section>
@@ -289,9 +293,9 @@ git diff -U0 "$(git merge-base origin/$BASE HEAD)" HEAD
       <h2><span class="num">07</span>Caso de estudio: una pipeline de grado producción</h2>
       <p>Esta es una arquitectura de pipeline representativa de un <b>producto regulado</b> (cliente de escritorio + API). Sirve de referencia de «cómo se hace bien». Estúdiala: cada decisión tiene una razón.</p>
       <div class="grid">
-        <div class="card"><h4>🏃 Runners self-hosted</h4><p>Un NUC Windows (para .NET) y un Ryzen Linux (para los escáneres en contenedor). No gastan minutos de la nube.</p></div>
-        <div class="card"><h4>🔬 7 analizadores Roslyn</h4><p>Sonar, Roslynator, SecurityCodeScan, VS Threading, IDisposable, BannedApis y los CA de Microsoft, inyectados sin tocar los <code>.csproj</code>.</p></div>
-        <div class="card"><h4>🧪 3 escáneres de CVE</h4><p>Trivy + OSV + <code>dotnet list --vulnerable</code> a la vez: cada base cubre huecos de las otras.</p></div>
+        <div class="card"><h4>🏃 Runners self-hosted</h4><p>Un NUC <span class="sig-in">(un miniordenador de Intel)</span> Windows (para .NET) y un Ryzen Linux (para los escáneres en contenedor). No gastan minutos de la nube.</p></div>
+        <div class="card"><h4>🔬 7 analizadores Roslyn</h4><p>Sonar, Roslynator, SecurityCodeScan, VS Threading, IDisposable, BannedApis y los CA <span class="sig-in">(Code Analysis: reglas de análisis de código)</span> de Microsoft, inyectados sin tocar los <code>.csproj</code>.</p></div>
+        <div class="card"><h4>🧪 3 escáneres de CVE</h4><p>Trivy + OSV <span class="sig-in">(Open Source Vulnerabilities: base de datos de vulnerabilidades de código abierto)</span> + <code>dotnet list --vulnerable</code> a la vez: cada base cubre huecos de las otras.</p></div>
         <div class="card"><h4>📋 SBOM por producto</h4><p>Dos CycloneDX (cliente y API). Exigido por normativas como FDA/MDR en producto regulado.</p></div>
         <div class="card"><h4>🤖 Revisión Claude endurecida</h4><p>Veredicto aprobar/comentar/pedir-cambios; trata el diff como hostil; una PR que toca la CI nunca se auto-aprueba.</p></div>
         <div class="card"><h4>🚦 Gate diff-aware por fases</h4><p>Fase 1 informa; fase 2 bloquea solo lo nuevo (secretos, CVE, seguridad, cobertura &lt; 80 %).</p></div>
@@ -378,7 +382,7 @@ git diff -U0 "$(git merge-base origin/$BASE HEAD)" HEAD
         <tr><td><b>SAST / DAST</b></td><td>Análisis estático (código sin ejecutar) / dinámico (app corriendo).</td></tr>
         <tr><td><b>SCA</b></td><td>Software Composition Analysis: dependencias de terceros vs CVE.</td></tr>
         <tr><td><b>SBOM</b></td><td>Software Bill of Materials: inventario de componentes (CycloneDX, SPDX).</td></tr>
-        <tr><td><b>CVE / GHSA</b></td><td>Identificadores de vulnerabilidades públicas conocidas.</td></tr>
+        <tr><td><b>CVE / GHSA <span class="sig-in">(GitHub Security Advisory: aviso de seguridad de GitHub)</span></b></td><td>Identificadores de vulnerabilidades públicas conocidas.</td></tr>
         <tr><td><b>Quality gate</b></td><td>Conjunto de umbrales que deciden si un cambio pasa.</td></tr>
         <tr><td><b>Shift left</b></td><td>Mover la verificación (sobre todo seguridad) lo antes posible.</td></tr>
         <tr><td><b>SLSA</b></td><td>Marco de niveles de integridad de la construcción (supply chain).</td></tr>
@@ -437,7 +441,7 @@ semgrep ci</code></pre>
 bandit -r .      # SAST
 ruff check .     # lint</code></pre>
         </div>
-        <div class="cgroup"><h4>🐙 GitHub CLI</h4>
+        <div class="cgroup"><h4>🐙 GitHub CLI<small class="sig">CLI: Command Line Interface: herramienta de línea de comandos</small></h4>
           <pre class="cmd"><code>gh pr diff $PR
 gh pr comment $PR --body "..."
 gh pr review $PR --approve      # | --request-changes</code></pre>
@@ -477,20 +481,20 @@ sha256sum out/release/*.zip</code></pre>
       <h3>Pista 2 · DevOps en la nube <span class="lvl i">alto valor</span></h3>
       <div class="grid">
         <div class="card"><h4>Microsoft <b>AZ-400</b> <span class="lvl i">intermedio</span></h4><p>Designing and Implementing DevOps Solutions. <b>La de mayor retorno para un perfil .NET/Azure</b>: CI/CD, release, seguridad y monitorización en Azure DevOps y GitHub.</p></div>
-        <div class="card"><h4>AWS DevOps Engineer – Professional <span class="lvl a">avanzado</span></h4><p>La referencia en el ecosistema AWS. Exige experiencia previa.</p></div>
-        <div class="card"><h4>Google Professional Cloud DevOps Engineer <span class="lvl a">avanzado</span></h4><p>Equivalente en GCP, con foco en SRE y fiabilidad.</p></div>
+        <div class="card"><h4>AWS DevOps Engineer – Professional <span class="lvl a">avanzado</span><small class="sig">AWS: Amazon Web Services</small></h4><p>La referencia en el ecosistema AWS. Exige experiencia previa.</p></div>
+        <div class="card"><h4>Google Professional Cloud DevOps Engineer <span class="lvl a">avanzado</span></h4><p>Equivalente en GCP <span class="sig-in">(Google Cloud Platform)</span>, con foco en SRE <span class="sig-in">(Site Reliability Engineering: ingeniería de fiabilidad)</span> y fiabilidad.</p></div>
       </div>
 
       <h3>Pista 3 · DevSecOps y seguridad <span class="lvl a">diferencial</span></h3>
       <div class="grid">
         <div class="card"><h4>Practical DevSecOps — CDP <span class="lvl i">intermedio</span></h4><p>Certified DevSecOps Professional: integrar SAST/SCA/secretos/SBOM en el pipeline. Encaja justo con este curso.</p></div>
-        <div class="card"><h4>GIAC GCSA <span class="lvl a">avanzado</span></h4><p>Cloud Security Automation. Reconocida y exigente (y cara).</p></div>
+        <div class="card"><h4>GIAC GCSA <span class="lvl a">avanzado</span><small class="sig">GIAC: Global Information Assurance Certification</small></h4><p>Cloud Security Automation. Reconocida y exigente (y cara).</p></div>
         <div class="card"><h4>GitHub Advanced Security <span class="lvl i">intermedio</span></h4><p>CodeQL, secret scanning y SCA dentro de GitHub. Suma a la Pista 1.</p></div>
       </div>
 
       <h3>Pista 4 · Contenedores e infraestructura (adyacente) <span class="lvl i">suma mucho</span></h3>
       <div class="grid">
-        <div class="card"><h4>CKA / CKAD / CKS <span class="lvl a">avanzado</span></h4><p>Kubernetes (CNCF/Linux Foundation): administrador, desarrollador y <b>seguridad (CKS)</b>. Muy valoradas; prácticas, no de test.</p></div>
+        <div class="card"><h4>CKA / CKAD / CKS <span class="lvl a">avanzado</span><small class="sig">CKA: Certified Kubernetes Administrator · CKAD: Certified Kubernetes Application Developer · CKS: Certified Kubernetes Security Specialist</small></h4><p>Kubernetes (CNCF<span class="sig-in">, Cloud Native Computing Foundation</span>/Linux Foundation): administrador, desarrollador y <b>seguridad (CKS)</b>. Muy valoradas; prácticas, no de test.</p></div>
         <div class="card"><h4>HashiCorp Terraform Associate <span class="lvl b">básico</span></h4><p>Infraestructura como código, la base del «CD» de infraestructura.</p></div>
       </div>
 
