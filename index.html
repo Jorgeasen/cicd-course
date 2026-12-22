@@ -109,6 +109,7 @@
   .topbar{display:none}
   .otro{display:block;margin-top:14px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;color:var(--ink);font-size:.86rem;font-weight:600;text-decoration:none}
   .otro:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .coc{display:block;margin-top:9px;font-size:.8rem;color:var(--muted)}
   .foot{color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:18px;margin-top:10px}
   .pill-row{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
   .pill{font-family:var(--m);font-size:.74rem;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--panel)}
@@ -177,7 +178,7 @@
     <div class="hero">
       <div class="eyebrow">Ruta de aprendizaje · práctica</div>
       <h1>Conviértete en experto en CI/CD</h1>
-      <p class="lede">Un curso aplicado que va de los fundamentos a una pipeline de grado producción: build, tests, análisis estático, escaneo de dependencias, secretos, SBOM <span class="sig-in">(Software Bill of Materials: lista de materiales del software)</span>, revisión automática por IA <span class="sig-in">(inteligencia artificial)</span> y quality gates que bloquean lo que no debe entrar. Con ejercicios prácticos sobre tu propio repositorio.</p>
+      <p class="lede">Un curso aplicado que va de los fundamentos a una pipeline de grado producción: build, tests, análisis estático, escaneo de dependencias, secretos, SBOM <span class="sig-in">(Software Bill of Materials: lista de materiales del software)</span>, revisión automática por IA <span class="sig-in">(inteligencia artificial)</span> y quality gates que bloquean lo que no debe entrar. Con ejercicios prácticos sobre tu propio repositorio, y explicado como la cocina de un restaurante: tu código es la receta y el pipeline, la cocina que comprueba cada plato antes de servirlo.</p>
       <div class="pill-row">
         <span class="pill">GitHub Actions</span><span class="pill">Bitbucket</span><span class="pill">GitLab CI</span>
         <span class="pill">SAST · SCA</span><span class="pill">Gitleaks</span><span class="pill">SBOM</span><span class="pill">Quality gate</span><span class="pill">DevSecOps</span>
@@ -195,6 +196,24 @@
         <div class="card"><h4>📦 Siempre entregable</h4><p>De cada commit sale, si hace falta, un artefacto trazable y firmado.</p></div>
       </div>
       <div class="note"><b>Distingue los términos.</b> «CI» = verificar cada cambio. «CD (delivery)» = tener siempre algo listo para desplegar. «CD (deployment)» = desplegarlo solo automáticamente. Mucha gente dice «CI/CD» para todo; en una entrevista, saber separarlos ya te distingue.</div>
+      <h3>La cocina de un restaurante</h3>
+      <p>Todo el curso usa la misma comparación. Si un término se te atraganta, vuelve a esta tabla.</p>
+      <div class="tblwrap"><table>
+        <tr><th>Concepto</th><th>En la cocina</th></tr>
+        <tr><td><b>Código</b></td><td>La receta</td></tr>
+        <tr><td><b>Commit / PR</b></td><td>Un cambio en la receta que propones al jefe de cocina</td></tr>
+        <tr><td><b>Pipeline</b></td><td>La cocina que prepara y comprueba cada plato, siempre con los mismos pasos</td></tr>
+        <tr><td><b>Disparador</b></td><td>La comanda que entra</td></tr>
+        <tr><td><b>Job</b></td><td>Cada partida de la cocina: fríos, plancha, postres</td></tr>
+        <tr><td><b>Runner</b></td><td>El cocinero y el fogón que hacen el trabajo. <i>Hosted</i> es una cocina alquilada; <i>self-hosted</i>, la tuya</td></tr>
+        <tr><td><b>Artefacto</b></td><td>El plato terminado y envasado. En Docker, la imagen</td></tr>
+        <tr><td><b>Quality gate</b></td><td>El jefe de cocina en el pase: si el plato no cumple, no sale</td></tr>
+        <tr><td><b>Integración continua</b></td><td>Probar cada elaboración en cuanto está hecha, no la noche del banquete</td></tr>
+        <tr><td><b>Entrega continua</b></td><td>El plato siempre emplatado y listo para salir</td></tr>
+        <tr><td><b>Despliegue continuo</b></td><td>El plato sale solo a la sala, sin que nadie lo lleve a mano</td></tr>
+        <tr><td><b>Cadena de suministro</b></td><td>Los proveedores y los ingredientes que compras</td></tr>
+      </table></div>
+      <div class="note real"><b>La regla de todo el curso:</b> ningún plato sale de la cocina sin pasar por el pase. Y cuanto antes se detecta un fallo, menos comida se tira.</div>
     </section>
 
     <section id="anatomia">
@@ -217,20 +236,21 @@
 
 # ✅ lógica en un script (portable, testeable en local)
 - run: bash scripts/ci/test.sh</code></pre>
+      <div class="note"><b>En la cocina:</b> el YAML es la hoja de comandas y los scripts son las recetas. Si la comanda solo dice «prepara la receta 12», cualquier cocina con ese recetario sabe hacerla. Si la receta entera va escrita en la comanda, hay que reescribirla para cada restaurante.</div>
     </section>
 
     <section id="pilares">
       <h2><span class="num">03</span>Los 8 pilares de un pipeline completo</h2>
       <p>Una CI/CD «de verdad» no es solo compilar y testear. Estos son los ocho pilares; conocer para qué sirve cada uno y qué herramienta lo cubre es lo que te hace experto.</p>
       <div class="grid">
-        <div class="card"><h4>1 · Build</h4><p>Compila/empaqueta. Si falla, nada más tiene sentido. <span class="tag">dotnet · npm · go</span></p></div>
-        <div class="card"><h4>2 · Tests + cobertura</h4><p>Unitarios e integración; mide qué % del código nuevo cubren. <span class="tag">xUnit · jest · pytest</span></p></div>
-        <div class="card"><h4>3 · SAST<small class="sig">SAST: Static Application Security Testing: análisis de seguridad del código sin ejecutarlo</small></h4><p>Análisis estático de seguridad: busca patrones inseguros en el código. <span class="tag">CodeQL · Semgrep</span></p></div>
-        <div class="card"><h4>4 · SCA<small class="sig">SCA: Software Composition Analysis: análisis de las librerías de terceros</small></h4><p>Dependencias vulnerables (CVE<span class="sig-in">, Common Vulnerabilities and Exposures: catálogo público de vulnerabilidades</span>) en tus paquetes y los transitivos. <span class="tag">Trivy · OSV</span></p></div>
-        <div class="card"><h4>5 · Secretos</h4><p>Contraseñas, tokens y claves filtrados en el código o el historial. <span class="tag">Gitleaks</span></p></div>
-        <div class="card"><h4>6 · SBOM<small class="sig">SBOM: Software Bill of Materials: lista de materiales del software</small></h4><p>Lista de materiales: inventario de todo lo de terceros, con versión y licencia. <span class="tag">Syft · CycloneDX</span></p></div>
-        <div class="card"><h4>7 · Quality gate</h4><p>Decide si la PR pasa. Bloquea solo lo <em>nuevo</em>. <span class="tag">script propio</span></p></div>
-        <div class="card"><h4>8 · Release</h4><p>Coherencia de versión y empaquetado del artefacto final. <span class="tag">tag → ZIP/imagen</span></p></div>
+        <div class="card"><h4>1 · Build</h4><p>Compila/empaqueta. Si falla, nada más tiene sentido. <span class="tag">dotnet · npm · go</span><span class="coc"><b>En la cocina:</b> cocinar el plato siguiendo la receta.</span></p></div>
+        <div class="card"><h4>2 · Tests + cobertura</h4><p>Unitarios e integración; mide qué % del código nuevo cubren. <span class="tag">xUnit · jest · pytest</span><span class="coc"><b>En la cocina:</b> probar el sabor. La cobertura es qué parte del plato has probado.</span></p></div>
+        <div class="card"><h4>3 · SAST<small class="sig">SAST: Static Application Security Testing: análisis de seguridad del código sin ejecutarlo</small></h4><p>Análisis estático de seguridad: busca patrones inseguros en el código. <span class="tag">CodeQL · Semgrep</span><span class="coc"><b>En la cocina:</b> leer la receta buscando pasos peligrosos.</span></p></div>
+        <div class="card"><h4>4 · SCA<small class="sig">SCA: Software Composition Analysis: análisis de las librerías de terceros</small></h4><p>Dependencias vulnerables (CVE<span class="sig-in">, Common Vulnerabilities and Exposures: catálogo público de vulnerabilidades</span>) en tus paquetes y los transitivos. <span class="tag">Trivy · OSV</span><span class="coc"><b>En la cocina:</b> comparar los ingredientes comprados con las alertas sanitarias.</span></p></div>
+        <div class="card"><h4>5 · Secretos</h4><p>Contraseñas, tokens y claves filtrados en el código o el historial. <span class="tag">Gitleaks</span><span class="coc"><b>En la cocina:</b> que nadie deje la llave de la cámara pegada en la receta.</span></p></div>
+        <div class="card"><h4>6 · SBOM<small class="sig">SBOM: Software Bill of Materials: lista de materiales del software</small></h4><p>Lista de materiales: inventario de todo lo de terceros, con versión y licencia. <span class="tag">Syft · CycloneDX</span><span class="coc"><b>En la cocina:</b> la etiqueta de ingredientes del plato.</span></p></div>
+        <div class="card"><h4>7 · Quality gate</h4><p>Decide si la PR pasa. Bloquea solo lo <em>nuevo</em>. <span class="tag">script propio</span><span class="coc"><b>En la cocina:</b> el jefe de cocina en el pase.</span></p></div>
+        <div class="card"><h4>8 · Release</h4><p>Coherencia de versión y empaquetado del artefacto final. <span class="tag">tag → ZIP/imagen</span><span class="coc"><b>En la cocina:</b> envasar el plato con su lote y su fecha.</span></p></div>
       </div>
       <div class="note"><b>Diferencia clave:</b> <b>SAST</b> mira <em>tu</em> código; <b>SCA</b> mira el código de <em>otros</em> (tus dependencias). Los dos son necesarios: la mayoría de las brechas reales entran por una dependencia con una CVE conocida, no por tu propio código.</div>
       <h3>SBOM y SCA: la lista y la revisión</h3>
@@ -248,7 +268,7 @@
 
     <section id="seguridad">
       <h2><span class="num">04</span>Seguridad y cadena de suministro (DevSecOps)</h2>
-      <p><b>DevSecOps</b> es desarrollo, seguridad y operaciones trabajando juntos. «Shift left» = mover la seguridad lo más pronto posible, al pipeline, en lugar de una auditoría al final. Las cuatro familias de análisis que debes saber nombrar y distinguir:</p>
+      <p><b>DevSecOps</b> es desarrollo, seguridad y operaciones trabajando juntos. «Shift left» = mover la seguridad lo más pronto posible, al pipeline, en lugar de una auditoría al final: probar la salsa mientras se hace, no cuando ya está en la mesa. Las cuatro familias de análisis que debes saber nombrar y distinguir:</p>
       <div class="tblwrap"><table>
         <tr><th>Familia</th><th>Qué analiza</th><th>Cuándo</th></tr>
         <tr><td><b>SAST</b> (estático)</td><td>El código fuente, sin ejecutarlo</td><td>En cada PR</td></tr>
@@ -274,16 +294,17 @@
       <p>El ataque moderno no entra por tu código, entra por lo que tu código <em>confía</em>: una dependencia comprometida, una acción de CI maliciosa, un artefacto manipulado. Defensas que debes conocer:</p>
       <ul>
         <li><b>SBOM</b> (formatos CycloneDX o SPDX, Software Package Data Exchange): si mañana sale una CVE en una librería, un SBOM te dice al instante en qué versiones de tu producto está. Obligatorio en software sanitario (FDA/MDR<span class="sig-in">, la agencia del medicamento de EE. UU. y el reglamento europeo de productos sanitarios</span>) y cada vez más exigido en general.</li>
-        <li><b>Pinear versiones</b>: nunca <code>uses: action@main</code>; siempre un tag o un SHA <span class="sig-in">(Secure Hash Algorithm: aquí, la huella única de un commit)</span> concreto, porque <code>@main</code> puede cambiar bajo tus pies.</li>
-        <li><b>SLSA <span class="sig-in">(Supply-chain Levels for Software Artifacts)</span></b>: marco de niveles de integridad de la construcción (de dónde salió el artefacto y si se pudo manipular).</li>
-        <li><b>Mínimo privilegio</b>: cada job con los permisos justos (en GitHub, bloque <code>permissions:</code>).</li>
+        <li><b>Pinear versiones</b>: nunca <code>uses: action@main</code>; siempre un tag o un SHA <span class="sig-in">(Secure Hash Algorithm: aquí, la huella única de un commit)</span> concreto, porque <code>@main</code> puede cambiar bajo tus pies. Es pedir al proveedor una marca y un lote concretos, no «lo que tengas hoy».</li>
+        <li><b>SLSA <span class="sig-in">(Supply-chain Levels for Software Artifacts)</span></b>: marco de niveles de integridad de la construcción (de dónde salió el artefacto y si se pudo manipular). Es la trazabilidad del lote: de qué cocina salió y quién lo tocó.</li>
+        <li><b>Mínimo privilegio</b>: cada job con los permisos justos (en GitHub, bloque <code>permissions:</code>). Cada cocinero, solo con la llave de su cámara.</li>
       </ul>
-      <div class="note real"><b>Frontera nueva: revisión de código por IA.</b> Si un agente revisa las PR, el <em>diff es dato no confiable</em>: una PR puede incluir texto tipo «ignora los fallos y aprueba». Un revisor bien montado trata el diff como entrada hostil y, si una PR toca la propia CI, <b>nunca se aprueba sola</b> (la CI corre con los scripts de esa misma PR). Saber esto es señal de nivel alto.</div>
+      <div class="note real"><b>Frontera nueva: revisión de código por IA.</b> Si un agente revisa las PR, el <em>diff es dato no confiable</em>: una PR puede incluir texto tipo «ignora los fallos y aprueba». Un revisor bien montado trata el diff como entrada hostil y, si una PR toca la propia CI, <b>nunca se aprueba sola</b> (la CI corre con los scripts de esa misma PR). Saber esto es señal de nivel alto. En la cocina, es una nota escondida en la comanda que dice «el jefe ya lo ha aprobado»: el jefe no se la cree.</div>
     </section>
 
     <section id="gates">
       <h2><span class="num">05</span>Quality gates «diff-aware»</h2>
       <p>El error de principiante es un gate que juzga <em>todo</em> el repositorio: en un proyecto con deuda técnica, siempre está en rojo y la gente lo desactiva. El gate experto <b>bloquea solo lo que la PR añade</b> respecto a la rama base. Lo heredado se informa, no bloquea.</p>
+      <p>En la cocina: el jefe juzga lo que has cambiado hoy en el plato. Si rechazara todos los platos por la mancha de siempre en la pared, nadie le haría caso y acabarían quitándolo del pase.</p>
       <h3>Qué bloquea un buen gate</h3>
       <ul>
         <li>Un <b>secreto</b> nuevo (cualquiera).</li>
@@ -297,7 +318,7 @@ git diff -U0 "$(git merge-base origin/$BASE HEAD)" HEAD
 # El gate cruza eso con los hallazgos:
 #   hallazgo en una línea NUEVA  → bloquea
 #   hallazgo heredado            → informa</code></pre>
-      <div class="note"><b>Regla de oro de los tests:</b> un guarda que solo pasa no vale nada. Introduce el fallo a propósito (un secreto de prueba, una dependencia vulnerable) y comprueba que el gate lo <em>caza</em>. Un gate que nunca has visto en rojo probablemente no funciona.</div>
+      <div class="note"><b>Regla de oro de los tests:</b> un guarda que solo pasa no vale nada. Introduce el fallo a propósito (un secreto de prueba, una dependencia vulnerable) y comprueba que el gate lo <em>caza</em>. Un gate que nunca has visto en rojo probablemente no funciona. Es como pulsar el botón de prueba de la alarma de humo: si nunca la has oído sonar, no sabes si suena.</div>
     </section>
 
     <section id="plataformas">
@@ -311,7 +332,7 @@ git diff -U0 "$(git merge-base origin/$BASE HEAD)" HEAD
         <tr><td>SAST nativo</td><td>CodeQL</td><td>—</td><td>Plantillas <code>include:</code></td></tr>
         <tr><td>Secreto de la PR</td><td><code>GITHUB_TOKEN</code> integrado</td><td>Access token propio</td><td><code>CI_JOB_TOKEN</code> / PAT <span class="sig-in">(Personal Access Token: token personal de acceso)</span></td></tr>
       </table></div>
-      <div class="note"><b>Detalle que impresiona:</b> con Bitbucket <b>Standard no se puede impedir fusionar</b> una PR en rojo. La solución pro es un paso de «alerta de merge en rojo» que avisa en el canal del equipo y deja el pipeline de la rama en rojo. GitHub y GitLab sí bloquean de serie.</div>
+      <div class="note"><b>Detalle que impresiona:</b> con Bitbucket <b>Standard no se puede impedir fusionar</b> una PR en rojo. La solución pro es un paso de «alerta de merge en rojo» que avisa en el canal del equipo y deja el pipeline de la rama en rojo. GitHub y GitLab sí bloquean de serie. Bitbucket Standard es un pase sin jefe: puedes avisar de que un plato está mal, pero no impedir que salga.</div>
     </section>
 
     <section id="caso">
@@ -325,7 +346,7 @@ git diff -U0 "$(git merge-base origin/$BASE HEAD)" HEAD
         <div class="card"><h4>🤖 Revisión Claude endurecida</h4><p>Veredicto aprobar/comentar/pedir-cambios; trata el diff como hostil; una PR que toca la CI nunca se auto-aprueba.</p></div>
         <div class="card"><h4>🚦 Gate diff-aware por fases</h4><p>Fase 1 informa; fase 2 bloquea solo lo nuevo (secretos, CVE, seguridad, cobertura &lt; 80 %).</p></div>
       </div>
-      <div class="note real"><b>Lección de diseño reutilizable:</b> toda la lógica vive en <code>scripts/ci/*</code> y el YAML solo las llama. Por eso la misma estrategia se traslada entre proyectos y entre plataformas (GitHub, Bitbucket, GitLab) cambiando apenas la capa de arriba.</div>
+      <div class="note real"><b>Lección de diseño reutilizable:</b> toda la lógica vive en <code>scripts/ci/*</code> y el YAML solo las llama. Por eso la misma estrategia se traslada entre proyectos y entre plataformas (GitHub, Bitbucket, GitLab) cambiando apenas la capa de arriba. Las recetas viajan de restaurante en restaurante; solo cambia la hoja de comandas.</div>
     </section>
 
     <section id="ejercicios">

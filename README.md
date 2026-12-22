@@ -1,6 +1,6 @@
 # Dominar CI/CD
 
-Curso de formación en CI/CD en una sola página web. Va de los fundamentos a la seguridad de la cadena de suministro, los quality gates y las plataformas, con un caso práctico, ejercicios, un cuestionario y la preparación de certificaciones.
+Curso de formación en CI/CD en una sola página web. Va de los fundamentos a la seguridad de la cadena de suministro, los quality gates y las plataformas, con un caso práctico, ejercicios, un cuestionario y la preparación de certificaciones. Explica cada concepto como la cocina de un restaurante: el código es la receta, el pipeline la cocina y el quality gate el jefe de cocina en el pase.
 
 **Curso relacionado:** [Dominar Docker](https://jorgeasen.github.io/docker-course/)
 
